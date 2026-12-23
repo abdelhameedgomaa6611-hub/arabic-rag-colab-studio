@@ -1,2 +1,15 @@
-# arabic-rag-colab-studio
-Interactive Arabic Academic RAG Studio in Google Colab using PyMuPDF, FAISS, SentenceTransformers, and Gemini with ipywidgets UI.
+# Arabic Academic RAG Studio (Google Colab)
+
+نظام استرجاع معزز بالتوليد (RAG) للوثائق الأكاديمية العربية بصيغة PDF، مبني للعرض التفاعلي في Google Colab.
+
+## المميزات والمعمارية
+- **استخراج النص والتقطيع:** باستخدام `PyMuPDF` مع تطبيع Unicode وتقسيم ذكي بتداخل (`overlap`) للحفاظ على سياق الجمل.
+- **التضمين والفهرسة السريعة:** باستخدام `SentenceTransformers` (`intfloat/multilingual-e5-small` في `FAST_MODE` أو `BAAI/bge-m3`) مع `FAISS` وكاش محلي في `/content/rag_cache`.
+- **التوليد:** عبر `Google GenAI (Gemini)` مع قائمة نماذج احتياطية.
+- **الواجهة التفاعلية:** لوحة `ipywidgets` + `HTML/CSS` تدعم العربية (RTL)، اختيار عمق الاسترجاع (`top_k`: 4 / 6 / 8)، أسئلة جاهزة، نسخ فوري للإجابة، وعرض أرقام الصفحات المرجعية.
+
+## طريقة التشغيل
+1. افتح ملف النوتبوك (`RAG.ipynb`) في **Google Colab**.
+2. أضف مفتاح `GEMINI_API_KEY` في قسم **Secrets** داخل Colab.
+3. شغّل **الخلية الأولى** لتحميل المكتبات وفهرسة ملف الـ PDF.
+4. شغّل **الخلية الثانية** لفتح الواجهة التفاعلية وبدء الاستعلام.
